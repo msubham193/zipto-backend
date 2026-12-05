@@ -66,7 +66,8 @@ export class SmsService {
     this.resendCooldownMs *= 1_000; // convert seconds → ms
     // Use process.env directly — configService.get('NODE_ENV') is undefined when NODE_ENV
     // is not declared in any registered config file, which would make isDev always true.
-    this.isDev           = process.env.NODE_ENV !== 'production';
+    const forceReal = process.env.FORCE_REAL_SMS === 'true';
+    this.isDev      = process.env.NODE_ENV !== 'production' && !forceReal;
 
     this.otpHashByRole = {
       driver:   (process.env.SMS_OTP_HASH_DRIVER   || '').trim(),

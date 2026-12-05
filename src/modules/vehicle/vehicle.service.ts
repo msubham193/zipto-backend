@@ -113,6 +113,30 @@ export class VehicleService {
         base_fare: 30,
       },
       {
+        type: VehicleType.SCOOTY,
+        name: 'Scooty',
+        capacity_range: '10-50 kg',
+        base_fare: 30,
+      },
+      {
+        type: VehicleType.AUTO,
+        name: 'Auto',
+        capacity_range: '100-300 kg',
+        base_fare: 50,
+      },
+      {
+        type: VehicleType.PICKUP,
+        name: 'Pickup',
+        capacity_range: '500-750 kg',
+        base_fare: 120,
+      },
+      {
+        type: VehicleType.MINI_TRUCK,
+        name: 'Mini Truck',
+        capacity_range: '1000-1500 kg',
+        base_fare: 200,
+      },
+      {
         type: VehicleType.THREE_WHEELER,
         name: 'Three Wheeler',
         capacity_range: '100-300 kg',
