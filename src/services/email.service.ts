@@ -54,6 +54,14 @@ export class EmailService {
       this.logger.log(
         `SMTP configured — host=${smtp.host}:${smtp.port} secure=${smtp.secure} user=${smtp.user}`,
       );
+      // Verify on startup — surfaces wrong password / blocked port immediately.
+      this.transporter.verify().then(() => {
+        this.logger.log('SMTP connection verified OK.');
+      }).catch((err: any) => {
+        this.logger.error(
+          `SMTP verify failed: ${err?.message ?? err} [code=${err?.code} response="${err?.response ?? ''}"]`,
+        );
+      });
     } else {
       this.logger.warn(
         'SMTP not configured (SMTP_USER / SMTP_PASS missing). Emails will be logged instead of sent.',
@@ -91,7 +99,10 @@ export class EmailService {
       });
       this.logger.log(`Email sent to ${this.maskEmail(to)} — "${subject}"`);
     } catch (err: any) {
-      this.logger.error(`Failed to send email to ${this.maskEmail(to)}: ${err?.message ?? err}`);
+      this.logger.error(
+        `Failed to send email to ${this.maskEmail(to)}: ${err?.message ?? err} ` +
+        `[code=${err?.code ?? '?'} responseCode=${err?.responseCode ?? '?'} response="${err?.response ?? ''}"]`,
+      );
       throw new BadRequestException('Could not send email. Please try again shortly.');
     }
   }
